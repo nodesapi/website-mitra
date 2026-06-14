@@ -33,9 +33,9 @@
           >
             <div class="img-wrap">
               <!-- Blurred background image to fill empty spaces -->
-              <img :src="img" class="bg-blur-img" aria-hidden="true" />
+              <img :src="getAssetUrl(img)" class="bg-blur-img" aria-hidden="true" />
               <!-- Sharp main image overlay -->
-              <img :src="img" :alt="`Dokumentasi ${idx + 1}`" class="main-gallery-img" loading="lazy" />
+              <img :src="getAssetUrl(img)" :alt="`Dokumentasi ${idx + 1}`" class="main-gallery-img" loading="lazy" />
               <div class="overlay">
                 <span class="zoom-icon"><ZoomIn :size="14" style="display: inline-block; vertical-align: middle; margin-right: 4px;" /> Zoom Foto</span>
               </div>
@@ -49,7 +49,7 @@
     <div v-if="lightbox.open" class="lightbox" @click="closeLightbox">
       <span class="close-btn" @click="closeLightbox">&times;</span>
       <div class="lightbox-content" @click.stop>
-        <img :src="agency.galleryImages[lightbox.index]" alt="Zoomed Dokumentasi" />
+        <img :src="getAssetUrl(agency.galleryImages[lightbox.index])" alt="Zoomed Dokumentasi" />
         <div class="lightbox-caption">
           Dokumentasi Perjalanan #{{ lightbox.index + 1 }}
         </div>
@@ -69,6 +69,7 @@
 <script setup>
 import { reactive, onMounted } from 'vue';
 import { Camera, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { getAssetUrl } from '../lib/api';
 
 const props = defineProps({
   agency: {
