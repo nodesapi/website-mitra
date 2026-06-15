@@ -23,8 +23,22 @@
         <div class="hero-content-wrapper">
           <!-- Main Content Area -->
           <div class="hero-main-content">
-            <div class="verified-tag" v-if="agency && agency.isWebsiteVerified">
-              <span class="tag-icon"><ShieldCheck :size="14" style="display: inline-block; vertical-align: middle; margin-right: 4px;" /></span> Partner Resmi Terverifikasi SafarTrust
+            <div class="verified-tag" v-if="agency && agency.isWebsiteVerified" style="display: inline-flex; align-items: center;">
+              <span class="safartrust-mini-badge" style="margin-right: 6px;">
+                <img 
+                  v-if="safartrustSettings && safartrustSettings.iconUrl" 
+                  :src="getAssetUrl(safartrustSettings.iconUrl)" 
+                  class="safartrust-badge-img" 
+                  alt="SafarTrust Logo" 
+                />
+                <svg v-else class="safartrust-badge-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="24" height="24" rx="6" fill="#022c22" />
+                  <g transform="translate(4, 4) scale(0.6666)">
+                    <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#fbbf24" />
+                  </g>
+                </svg>
+              </span>
+              <span>Partner Resmi Terverifikasi <span class="brand-safar" style="color: inherit;">Safar</span><span class="brand-trust">Trust</span></span>
             </div>
 
             <p class="hero-eyebrow">{{ agency ? agency.name : 'Mitra Travel Terpercaya' }}</p>
@@ -197,8 +211,23 @@
         <div class="score-card-layout card">
           <div class="score-left">
             <div class="badge-tag">
-              <ShieldCheck :size="14" />
-              <span>Verified by SafarTrust</span>
+              <span class="safartrust-mini-badge">
+                <img 
+                  v-if="safartrustSettings && safartrustSettings.iconUrl" 
+                  :src="getAssetUrl(safartrustSettings.iconUrl)" 
+                  class="safartrust-badge-img" 
+                  alt="SafarTrust Logo" 
+                />
+                <svg v-else class="safartrust-badge-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="24" height="24" rx="6" fill="#022c22" />
+                  <g transform="translate(4, 4) scale(0.6666)">
+                    <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#fbbf24" />
+                  </g>
+                </svg>
+              </span>
+              <span class="rev-verified-text" style="color: inherit;">
+                Verified by <span class="brand-safar" style="color: inherit;">Safar</span><span class="brand-trust">Trust</span>
+              </span>
             </div>
             <h2>Skor Kredibilitas Biro</h2>
             <p class="score-subtitle">
@@ -420,29 +449,7 @@
       </div>
     </section>
 
-    <!-- SafarTrust Interactive Review Widget Simulation -->
-    <section class="interactive-widget-section" v-if="agency" style="padding: 60px 0; background-color: #f9fafb; border-top: 1px solid #e5e7eb;">
-      <div class="container text-center">
-        <div class="section-title text-center" style="margin-bottom: 30px;">
-          <p class="section-tag" style="color: #fbbf24; font-size: 0.75rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em;">Interactive Review Widget</p>
-          <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 900; color: #022c22; margin-top: 8px;">Review Widget Interaktif Live</h2>
-          <p class="section-lead" style="max-width: 600px; margin: 10px auto 0; font-size: 0.85rem; color: #6b7280; line-height: 1.6;">
-            Berikut adalah simulasi Widget Ulasan Interaktif SafarTrust yang disematkan langsung menggunakan iframe pada website travel Anda.
-          </p>
-        </div>
-        <div class="widget-iframe-container" style="max-width: 480px; margin: 0 auto; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.05));">
-          <iframe 
-            :src="`${safartrustUrl}/embed/widget/${agency.slug}?theme=${widgetTheme}`" 
-            width="100%" 
-            height="220" 
-            style="border: none; border-radius: 16px; display: block;"
-            frameborder="0"
-          ></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials Widget Section -->
+    <!-- Testimonials Widget Section (Native Vue Auto-Playing Carousel & Multi-Card Grid) -->
     <section class="reviews-section" v-if="agency && reviews.length > 0">
       <div class="container">
         <div class="section-title text-center">
@@ -450,21 +457,147 @@
           <h2>Ulasan Berdasarkan Pengalaman Nyata</h2>
         </div>
 
-        <div class="reviews-grid">
-          <div v-for="rev in reviews" :key="rev.id" class="review-card">
-            <div class="rev-header">
-              <div>
-                <h4 class="rev-author">{{ rev.authorName }}</h4>
-                <p class="rev-package">{{ rev.packageName }} (Keberangkatan: {{ formatDate(rev.departureDate) }})</p>
+        <!-- Static Grid for 3 or fewer reviews -->
+        <div v-if="reviews.length <= 3" class="reviews-grid" :style="{ '--cols': reviews.length }">
+          <div 
+            v-for="rev in reviews" 
+            :key="rev.id" 
+            class="review-grid-item"
+          >
+            <div class="review-card">
+              <!-- Header: Logo + Agency Name + Stars -->
+              <div class="rev-card-header">
+                <div class="rev-agency-info">
+                  <span class="safartrust-mini-badge">
+                    <img 
+                      v-if="agency && (agency.websiteFavicon || agency.logo)" 
+                      :src="getAssetUrl(agency.websiteFavicon || agency.logo)" 
+                      class="safartrust-badge-img" 
+                      alt="Agency Favicon" 
+                    />
+                    <svg v-else class="safartrust-badge-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="24" height="24" rx="6" fill="#022c22" />
+                      <g transform="translate(4, 4) scale(0.6666)">
+                        <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#fbbf24" />
+                      </g>
+                    </svg>
+                  </span>
+                  <span class="rev-agency-name">{{ agency ? agency.name : 'Travel' }} Reviews</span>
+                </div>
+                <div class="rating-stars-right">
+                  <span v-for="star in 5" :key="star" :style="{ color: star <= rev.rating ? '#fbbf24' : '#e4e4e7' }">★</span>
+                </div>
               </div>
-              <span class="rev-verified-badge" v-if="rev.isVerified">Terverifikasi SafarTrust</span>
+
+              <!-- Author & Verified Status -->
+              <div class="rev-author-row">
+                <h4 class="rev-author-name">{{ rev.authorName }}</h4>
+                <span class="rev-status-badge">VERIFIED</span>
+              </div>
+
+              <!-- Review Text -->
+              <p class="rev-comment">"{{ rev.comment }}"</p>
+
+              <!-- Footer: Verification & Top Rated Year -->
+              <div class="rev-footer-meta">
+                <div class="rev-verified-text-footer-container">
+                    <img 
+                      v-if="safartrustSettings && safartrustSettings.iconUrl" 
+                      :src="getAssetUrl(safartrustSettings.iconUrl)" 
+                      class="safartrust-badge-img-direct" 
+                      alt="SafarTrust Logo" 
+                    />
+                    <svg v-else class="safartrust-badge-svg-direct" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#042c24" />
+                    </svg>
+                  <span class="rev-verified-text-footer">
+                    Diverifikasi <span class="brand-safar-footer">Safar</span><span class="brand-trust-footer">Trust</span>
+                  </span>
+                </div>
+                <span class="rev-badge-footer">Top Rated Travel {{ new Date().getFullYear() }}</span>
+              </div>
             </div>
-            <div class="rating-stars">★ ★ ★ ★ ★</div>
-            <h5 class="rev-title">"{{ rev.title }}"</h5>
-            <p class="rev-comment">{{ rev.comment }}</p>
-            <div class="points-box" v-if="rev.positivePoints">
-              <strong>Kelebihan Layanan:</strong> {{ rev.positivePoints }}
+          </div>
+        </div>
+
+        <!-- Auto-playing Swiper Carousel for 4 or more reviews -->
+        <div v-else class="reviews-carousel-wrapper">
+          <div class="reviews-viewport">
+            <div 
+              class="reviews-slider" 
+              :style="{ transform: `translateX(-${currentIndex * (isMobile ? 100 : 33.333333)}%)` }"
+            >
+              <div 
+                v-for="rev in reviews" 
+                :key="rev.id" 
+                class="review-slide-item"
+                :class="{ 
+                  'w-full': isMobile, 
+                  'w-third': !isMobile 
+                }"
+              >
+                <div class="review-card">
+                  <!-- Header: Logo + Agency Name + Stars -->
+                  <div class="rev-card-header">
+                    <div class="rev-agency-info">
+                      <span class="safartrust-mini-badge">
+                        <img 
+                          v-if="agency && (agency.websiteFavicon || agency.logo)" 
+                          :src="getAssetUrl(agency.websiteFavicon || agency.logo)" 
+                          class="safartrust-badge-img" 
+                          alt="Agency Favicon" 
+                        />
+                        <svg v-else class="safartrust-badge-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="24" height="24" rx="6" fill="#022c22" />
+                          <g transform="translate(4, 4) scale(0.6666)">
+                            <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#fbbf24" />
+                          </g>
+                        </svg>
+                      </span>
+                      <span class="rev-agency-name">{{ agency ? agency.name : 'Travel' }} Reviews</span>
+                    </div>
+                    <div class="rating-stars-right">
+                      <span v-for="star in 5" :key="star" :style="{ color: star <= rev.rating ? '#fbbf24' : '#e4e4e7' }">★</span>
+                    </div>
+                  </div>
+
+                  <!-- Author & Verified Status -->
+                  <div class="rev-author-row">
+                    <h4 class="rev-author-name">{{ rev.authorName }}</h4>
+                    <span class="rev-status-badge">VERIFIED</span>
+                  </div>
+
+                  <!-- Review Text -->
+                  <p class="rev-comment">"{{ rev.comment }}"</p>
+
+                  <!-- Footer: Verification & Top Rated Year -->
+                  <div class="rev-footer-meta">
+                    <div class="rev-verified-text-footer-container">
+                        <img 
+                          v-if="safartrustSettings && safartrustSettings.iconUrl" 
+                          :src="getAssetUrl(safartrustSettings.iconUrl)" 
+                          class="safartrust-badge-img-direct" 
+                          alt="SafarTrust Logo" 
+                        />
+                        <svg v-else class="safartrust-badge-svg-direct" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#042c24" />
+                        </svg>
+                      <span class="rev-verified-text-footer">
+                        Diverifikasi <span class="brand-safar-footer">Safar</span><span class="brand-trust-footer">Trust</span>
+                      </span>
+                    </div>
+                    <span class="rev-badge-footer">Top Rated Travel {{ new Date().getFullYear() }}</span>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- Navigation controls -->
+          <div class="carousel-nav">
+            <button @click="prevReview" class="nav-btn prev-btn" aria-label="Previous ulasan">❮</button>
+            <span class="carousel-indicator">{{ currentIndex + 1 }} / {{ reviews.length - (isMobile ? 0 : 2) }}</span>
+            <button @click="nextReview" class="nav-btn next-btn" aria-label="Next ulasan">❯</button>
           </div>
         </div>
       </div>
@@ -473,8 +606,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { ShieldCheck, Award, CalendarCheck, Clock, MapPin, Star, MessageSquare, Package, MessageCircle, Compass, Hotel, Globe } from 'lucide-vue-next';
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { Award, CalendarCheck, Clock, MapPin, Star, MessageSquare, Package, MessageCircle, Compass, Hotel, Globe } from 'lucide-vue-next';
 import { api, getAssetUrl, SAFARTRUST_URL, WIDGET_THEME } from '../lib/api';
 
 const props = defineProps({
@@ -490,6 +623,61 @@ const widgetTheme = WIDGET_THEME;
 const packages = ref([]);
 const reviews = ref([]);
 const loading = ref(true);
+
+// Swiper Carousel Controllers
+const isMobile = ref(false);
+const currentIndex = ref(0);
+let autoplayInterval = null;
+
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 640;
+};
+
+const triggerAutoplay = () => {
+  if (reviews.value.length <= (isMobile.value ? 1 : 3)) return;
+  autoplayInterval = setInterval(() => {
+    const maxIdx = reviews.value.length - (isMobile.value ? 1 : 3);
+    if (currentIndex.value < maxIdx) {
+      currentIndex.value++;
+    } else {
+      currentIndex.value = 0;
+    }
+  }, 4500);
+};
+
+const stopAutoplay = () => {
+  if (autoplayInterval) {
+    clearInterval(autoplayInterval);
+    autoplayInterval = null;
+  }
+};
+
+const nextReview = () => {
+  stopAutoplay();
+  const maxIdx = reviews.value.length - (isMobile.value ? 1 : 3);
+  if (currentIndex.value < maxIdx) {
+    currentIndex.value++;
+  } else {
+    currentIndex.value = 0;
+  }
+  triggerAutoplay();
+};
+
+const prevReview = () => {
+  stopAutoplay();
+  const maxIdx = reviews.value.length - (isMobile.value ? 1 : 3);
+  if (currentIndex.value > 0) {
+    currentIndex.value--;
+  } else {
+    currentIndex.value = maxIdx;
+  }
+  triggerAutoplay();
+};
+
+watch(reviews, () => {
+  stopAutoplay();
+  triggerAutoplay();
+});
 
 const sideFeatures = ref([
   'Hotel Bintang 5 Terdekat',
@@ -617,6 +805,21 @@ const heroStyle = computed(() => {
   };
 });
 
+const safartrustSettings = ref(null);
+
+const fetchSafarTrustSettings = async () => {
+  try {
+    const res = await api.get('/settings');
+    if (res.data && res.data.data) {
+      safartrustSettings.value = res.data.data;
+    } else if (res.data) {
+      safartrustSettings.value = res.data;
+    }
+  } catch (err) {
+    console.warn('Gagal memuat setting branding SafarTrust:', err);
+  }
+};
+
 const fetchAgencyData = async () => {
   try {
     const resPackages = await api.get('/travels/my-website/packages');
@@ -634,10 +837,21 @@ const fetchAgencyData = async () => {
   }
 };
 
-onMounted(() => {
-  if (props.agency) {
+watch(() => props.agency, (newAgency) => {
+  if (newAgency) {
     fetchAgencyData();
+    fetchSafarTrustSettings();
   }
+}, { immediate: true });
+
+onMounted(() => {
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile);
+  stopAutoplay();
 });
 
 const formatNumber = (val) => {
@@ -1676,83 +1890,35 @@ const formatDate = (val) => {
   color: #78350f;
 }
 
-/* Reviews styles */
-.reviews-section {
-  padding: 80px 0;
-  background-color: hsl(var(--background));
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-@media (min-width: 768px) {
-  .reviews-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.review-card {
-  background-color: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  border: 1px solid hsl(var(--border));
-}
-
-.rev-header {
+/* SafarTrust Verified Badge & Logo Styling */
+.safartrust-mini-badge {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: hsl(var(--primary)); /* theme dark charcoal color */
+  border-radius: 8px;
+  padding: 5px;
+  flex-shrink: 0;
 }
 
-.rev-author {
-  font-size: 1rem;
-  font-weight: 800;
-  color: hsl(var(--primary));
+.safartrust-badge-img,
+.safartrust-badge-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
-.rev-package {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.rev-verified-badge {
-  font-size: 0.7rem;
-  background-color: rgba(217, 119, 6, 0.08);
-  color: hsl(var(--accent));
-  font-weight: 850;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-}
-
-.rating-stars {
-  color: #fbbf24;
-  margin-bottom: 8px;
-}
-
-.rev-title {
-  font-size: 1.05rem;
-  margin-bottom: 8px;
-}
-
-.rev-comment {
-  font-size: 0.85rem;
+.brand-safar {
   color: hsl(var(--text));
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-weight: 800;
 }
 
-.points-box {
-  font-size: 0.75rem;
-  background-color: rgba(16, 185, 129, 0.05);
-  color: #047857;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
+.brand-trust {
+  color: #d97706;
+  font-weight: 800;
 }
 
 /* Loading & states */
@@ -2388,5 +2554,240 @@ const formatDate = (val) => {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+/* ============================
+   REVIEWS & TESTIMONIALS SECTION
+   ============================ */
+.reviews-section {
+  padding: 100px 0;
+  background-color: hsl(var(--background));
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+@media (min-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+  }
+}
+
+.reviews-carousel-wrapper {
+  position: relative;
+  margin-top: 48px;
+  padding-bottom: 40px;
+}
+
+.reviews-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.reviews-slider {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 100%;
+}
+
+.review-slide-item {
+  flex-shrink: 0;
+  padding: 0 14px;
+  box-sizing: border-box;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.w-third {
+  width: 33.333333%;
+}
+
+.review-grid-item {
+  width: 100%;
+}
+
+/* Card Styling */
+.review-card {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  min-height: 250px;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: hsl(var(--accent));
+  box-shadow: var(--shadow-lg);
+}
+
+.rev-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 14px;
+}
+
+.rev-agency-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rev-agency-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: hsl(var(--text));
+}
+
+.rating-stars-right {
+  display: flex;
+  gap: 2px;
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+.rev-author-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rev-author-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: hsl(var(--primary));
+  margin: 0;
+}
+
+.rev-status-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.16);
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rev-comment {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: hsl(var(--text));
+  font-style: italic;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.rev-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed hsl(var(--border));
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.rev-verified-text-footer {
+  font-size: 0.76rem;
+  color: hsl(var(--text-muted));
+  font-weight: 500;
+}
+
+.brand-safar-footer {
+  color: hsl(var(--primary));
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+.brand-trust-footer {
+  color: hsl(var(--accent));
+  font-weight: 800;
+}
+
+.rev-badge-footer {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.rev-verified-text-footer-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.safartrust-badge-img-direct {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.safartrust-badge-svg-direct {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Controls */
+.carousel-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.nav-btn {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--primary));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+  font-size: 1rem;
+}
+
+.nav-btn:hover {
+  background-color: hsl(var(--accent));
+  color: #ffffff;
+  border-color: hsl(var(--accent));
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.carousel-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: hsl(var(--text-muted));
+  font-variant-numeric: tabular-nums;
 }
 </style>
