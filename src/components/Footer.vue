@@ -43,27 +43,21 @@
       <!-- SafarTrust Verified Widget Embed Demo -->
       <div class="footer-widget" v-if="agency">
         <h4 class="footer-title">Verified Reviews</h4>
-        <a :href="`http://localhost:3001/travels/${agency.slug}`" target="_blank" class="trust-badge-link">
-          <div class="trust-widget-card">
-            <div class="widget-header">
-              <span class="widget-logo">Safar<b>Trust</b></span>
-              <span class="widget-status">Verified Partner</span>
-            </div>
-            <div class="widget-body">
-              <div class="rating-stars">
-                <span class="stars-val">★ ★ ★ ★ ★</span>
-                <span class="rating-num">{{ agency.rating || '4.8' }}/5</span>
-              </div>
-              <p class="widget-text">Berdasarkan {{ agency.reviewCount || '0' }} ulasan terverifikasi jamaah.</p>
-            </div>
-          </div>
+        <a :href="`${safartrustUrl}/travels/${agency.slug}`" target="_blank" class="trust-badge-link">
+          <img 
+            :src="`${apiUrl}/travels/${agency.slug}/badge.svg?theme=${widgetTheme}`" 
+            :alt="`SafarTrust Reviews - ${agency.name}`" 
+            width="300" 
+            height="130" 
+            style="border:none;" 
+          />
         </a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container bottom-container">
         <p>&copy; {{ new Date().getFullYear() }} {{ agency ? agency.name : 'Mitra Travel' }}. All rights reserved.</p>
-        <p class="powered-by">Powered by <a href="http://localhost:3001" target="_blank">SafarTrust</a></p>
+        <p class="powered-by">Powered by <a :href="safartrustUrl" target="_blank">SafarTrust</a></p>
       </div>
     </div>
   </footer>
@@ -71,7 +65,7 @@
 
 <script setup>
 import { ShieldCheck, MapPin, Phone, Mail } from 'lucide-vue-next';
-import { getAssetUrl } from '../lib/api';
+import { getAssetUrl, API_URL, SAFARTRUST_URL, WIDGET_THEME } from '../lib/api';
 
 defineProps({
   agency: {
@@ -79,6 +73,10 @@ defineProps({
     default: null,
   },
 });
+
+const safartrustUrl = SAFARTRUST_URL;
+const apiUrl = API_URL;
+const widgetTheme = WIDGET_THEME;
 
 const getLogoUrl = (path) => {
   if (!path) return '/favicon.svg';

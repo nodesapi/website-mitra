@@ -36,7 +36,7 @@
       </div>
 
       <div class="powered-by">
-        Powered by <a href="http://localhost:3001" target="_blank">SafarTrust</a>
+        Powered by <a :href="safartrustUrl" target="_blank">SafarTrust</a>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Wrench, Phone, Mail, MessageCircle } from 'lucide-vue-next';
-import { getAssetUrl } from '../lib/api';
+import { getAssetUrl, SAFARTRUST_URL } from '../lib/api';
 
 const props = defineProps({
   agency: {
@@ -54,6 +54,7 @@ const props = defineProps({
   },
 });
 
+const safartrustUrl = SAFARTRUST_URL;
 const getLogoUrl = getAssetUrl;
 
 const waLink = computed(() => {

@@ -420,6 +420,28 @@
       </div>
     </section>
 
+    <!-- SafarTrust Interactive Review Widget Simulation -->
+    <section class="interactive-widget-section" v-if="agency" style="padding: 60px 0; background-color: #f9fafb; border-top: 1px solid #e5e7eb;">
+      <div class="container text-center">
+        <div class="section-title text-center" style="margin-bottom: 30px;">
+          <p class="section-tag" style="color: #fbbf24; font-size: 0.75rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em;">Interactive Review Widget</p>
+          <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 900; color: #022c22; margin-top: 8px;">Review Widget Interaktif Live</h2>
+          <p class="section-lead" style="max-width: 600px; margin: 10px auto 0; font-size: 0.85rem; color: #6b7280; line-height: 1.6;">
+            Berikut adalah simulasi Widget Ulasan Interaktif SafarTrust yang disematkan langsung menggunakan iframe pada website travel Anda.
+          </p>
+        </div>
+        <div class="widget-iframe-container" style="max-width: 480px; margin: 0 auto; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.05));">
+          <iframe 
+            :src="`${safartrustUrl}/embed/widget/${agency.slug}?theme=${widgetTheme}`" 
+            width="100%" 
+            height="220" 
+            style="border: none; border-radius: 16px; display: block;"
+            frameborder="0"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
     <!-- Testimonials Widget Section -->
     <section class="reviews-section" v-if="agency && reviews.length > 0">
       <div class="container">
@@ -453,7 +475,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { ShieldCheck, Award, CalendarCheck, Clock, MapPin, Star, MessageSquare, Package, MessageCircle, Compass, Hotel, Globe } from 'lucide-vue-next';
-import { api, getAssetUrl } from '../lib/api';
+import { api, getAssetUrl, SAFARTRUST_URL, WIDGET_THEME } from '../lib/api';
 
 const props = defineProps({
   agency: {
@@ -461,6 +483,9 @@ const props = defineProps({
     default: null,
   },
 });
+
+const safartrustUrl = SAFARTRUST_URL;
+const widgetTheme = WIDGET_THEME;
 
 const packages = ref([]);
 const reviews = ref([]);
