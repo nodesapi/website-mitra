@@ -134,15 +134,15 @@ const waLink = computed(() => {
 }
 
 .agency-logo {
-  height: 64px;
+  height: 90px;
   width: auto;
-  max-width: 260px;
+  max-width: 300px;
   object-fit: contain;
   transition: height 0.3s ease;
 }
 
 .navbar-wrapper.is-scrolled .agency-logo {
-  height: 48px;
+  height: 64px;
 }
 
 .logo-fallback {

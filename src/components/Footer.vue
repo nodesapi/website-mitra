@@ -54,6 +54,20 @@
         </a>
       </div>
     </div>
+    <!-- Certification Logos Strip -->
+    <div class="cert-strip" v-if="agency">
+      <p class="cert-label">Terdaftar &amp; Tersertifikasi</p>
+      <div class="cert-logos">
+        <div class="cert-card" title="Terdaftar di Siskopatuh Kemenag RI"><img src="/upload/kemenag-siskopatuh.png" alt="Kemenag Siskopatuh" /></div>
+        <div class="cert-card" v-if="agency.isHimpuhMember" title="Anggota HIMPUH"><img src="/upload/himpuh-logo.png" alt="HIMPUH" /></div>
+        <div class="cert-card" v-if="agency.isAmphuriMember" title="Anggota AMPHURI"><img src="/upload/amphuri.png" alt="AMPHURI" /></div>
+        <div class="cert-card" title="IATA Registered"><img src="/upload/iata.png" alt="IATA" /></div>
+        <div class="cert-card" title="Anggota ASITA"><img src="/upload/asita.png" alt="ASITA" /></div>
+        <div class="cert-card" title="Terakreditasi KAN"><img src="/upload/kan-logo.png" alt="KAN" /></div>
+        <div class="cert-card" title="5 Pasti Umroh SafarTrust"><img src="/upload/5-pasti-umroh-safartrust.png" alt="5 Pasti Umroh SafarTrust" /></div>
+      </div>
+    </div>
+
     <div class="footer-bottom">
       <div class="container bottom-container">
         <p>&copy; {{ new Date().getFullYear() }} {{ agency ? agency.name : 'Mitra Travel' }}. All rights reserved.</p>
@@ -274,6 +288,54 @@ const getLogoUrl = (path) => {
 .widget-text {
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+/* Certification Strip */
+.cert-strip {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 0;
+  text-align: center;
+}
+
+.cert-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 16px;
+}
+
+.cert-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px 40px;
+}
+
+.cert-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.cert-card img {
+  height: 60px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-bottom {

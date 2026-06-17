@@ -1,140 +1,51 @@
 <template>
   <div class="home-view">
-    <!-- Immersive Full-Screen Hero Section -->
-    <section class="hero-banner-section" :style="heroStyle">
-      <!-- Multi-layer overlay for depth -->
-      <div class="banner-overlay"></div>
-      <div class="banner-overlay-gradient"></div>
+    <!-- Hero: Centered -->
+    <section class="hero-section" :style="{ backgroundImage: `url(${heroBannerUrl})` }">
+      <div class="hero-overlay"></div>
+      <div class="container hero-container">
 
-      <!-- Floating decorative particles -->
-      <div class="hero-particles">
-        <span class="particle p1">✦</span>
-        <span class="particle p2">✧</span>
-        <span class="particle p3">✦</span>
-        <span class="particle p4">✧</span>
-        <span class="particle p5">✦</span>
-      </div>
+        <p class="hero-agency-label" v-if="agency">{{ agency.name }}</p>
 
-      <!-- Decorative geometric border accents -->
-      <div class="hero-geo-accent top-left"></div>
-      <div class="hero-geo-accent bottom-right"></div>
+        <h1 class="hero-headline">
+          Perjalanan Ibadah <span class="hero-headline-accent">Penuh Berkah</span><br/>Bersama Kami
+        </h1>
 
-      <div class="container banner-container">
-        <div class="hero-content-wrapper">
-          <!-- Main Content Area -->
-          <div class="hero-main-content">
-            <div class="verified-tag" v-if="agency && agency.isWebsiteVerified" style="display: inline-flex; align-items: center;">
-              <span class="safartrust-mini-badge" style="margin-right: 6px;">
-                <img 
-                  v-if="safartrustSettings && safartrustSettings.iconUrl" 
-                  :src="getAssetUrl(safartrustSettings.iconUrl)" 
-                  class="safartrust-badge-img" 
-                  alt="SafarTrust Logo" 
-                />
-                <svg v-else class="safartrust-badge-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="24" height="24" rx="6" fill="#022c22" />
-                  <g transform="translate(4, 4) scale(0.6666)">
-                    <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 13.67l5.09-5.09L17 10l-6.5 6.5z" fill="#fbbf24" />
-                  </g>
-                </svg>
-              </span>
-              <span>Partner Resmi Terverifikasi <span class="brand-safar" style="color: inherit;">Safar</span><span class="brand-trust">Trust</span></span>
-            </div>
+        <p class="hero-desc">
+          Bimbingan ibadah sesuai sunnah, akomodasi terbaik, dan legalitas resmi Kemenag RI.
+        </p>
 
-            <p class="hero-eyebrow">{{ agency ? agency.name : 'Mitra Travel Terpercaya' }}</p>
+        <div class="hero-actions">
+          <router-link to="/paket" class="btn btn-primary hero-btn-main">Lihat Paket Keberangkatan</router-link>
+          <a :href="waLink" target="_blank" class="hero-btn-wa">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Konsultasi WhatsApp
+          </a>
+        </div>
 
-            <h1 class="banner-title">
-              Melangkah Menuju
-              <span class="title-highlight">Baitullah</span>
-              <br />
-              <span class="gold-text">Dengan Penuh Amanah &amp; Kenyamanan</span>
-            </h1>
-
-            <p class="banner-subtitle">
-              Rasakan kekhusyukan ibadah dengan bimbingan sesuai sunnah dan akomodasi premium bintang 5 terdekat dari Masjidil Haram &amp; Masjid Nabawi.
-            </p>
-
-            <div class="banner-actions">
-              <router-link to="/paket" class="btn btn-primary btn-lg shadow-glow">
-                <Compass :size="20" style="display: inline-block; vertical-align: middle; margin-right: 6px;" /> Lihat Paket Keberangkatan
-              </router-link>
-              <router-link to="/kontak" class="btn btn-outline-white btn-lg">
-                Hubungi Layanan CS
-              </router-link>
-            </div>
+        <!-- Stats row -->
+        <div class="hero-stats" v-if="agency">
+          <div class="hero-stat">
+            <span class="hero-stat-num">{{ agency.rating || '—' }}</span>
+            <span class="hero-stat-lbl">Rating</span>
           </div>
-
-          <!-- Side Info Panel -->
-          <div class="hero-side-panel">
-            <div class="side-panel-card">
-              <!-- Animated border glow -->
-              <div class="panel-glow-border"></div>
-
-              <div class="side-panel-header">
-                <div class="panel-icon-wrap">
-                  <Compass class="panel-icon-svg" :size="20" />
-                </div>
-                <div>
-                  <span class="panel-title">Layanan Unggulan</span>
-                  <span class="panel-live-dot">
-                    <span class="dot-pulse"></span> Kuota Tersedia
-                  </span>
-                </div>
-              </div>
-
-              <div class="side-panel-items">
-                <div class="panel-item" v-for="(item, idx) in sideFeatures" :key="idx">
-                  <div class="panel-item-left">
-                    <span class="item-check">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span class="item-text">{{ item }}</span>
-                  </div>
-                  <span class="item-arrow">→</span>
-                </div>
-              </div>
-
-              <div class="side-panel-footer" v-if="agency">
-                <div class="panel-stat">
-                  <span class="stat-number">
-                    <Star class="stat-icon-svg star-color" :size="16" />
-                    {{ agency.rating || '4.8' }}
-                  </span>
-                  <span class="stat-label">Rating</span>
-                </div>
-                <div class="panel-divider"></div>
-                <div class="panel-stat">
-                  <span class="stat-number">
-                    <MessageSquare class="stat-icon-svg comment-color" :size="16" />
-                    {{ agency.reviewCount || '0' }}
-                  </span>
-                  <span class="stat-label">Ulasan</span>
-                </div>
-                <div class="panel-divider"></div>
-                <div class="panel-stat">
-                  <span class="stat-number">
-                    <Package class="stat-icon-svg package-color" :size="16" />
-                    {{ packages.length }}
-                  </span>
-                  <span class="stat-label">Paket</span>
-                </div>
-              </div>
-
-              <a :href="waLink" target="_blank" class="panel-cta-btn">
-                <MessageCircle :size="18" />
-                <span>Chat WhatsApp Sekarang</span>
-              </a>
-            </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">{{ agency.reviewCount || '0' }}</span>
+            <span class="hero-stat-lbl">Ulasan</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">{{ packages.length || '—' }}</span>
+            <span class="hero-stat-lbl">Paket</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat" v-if="agency.licenseNumber">
+            <span class="hero-stat-num" style="font-size:0.95rem">{{ agency.licenseNumber }}</span>
+            <span class="hero-stat-lbl">{{ agency.licenseType }} Resmi</span>
           </div>
         </div>
-      </div>
 
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator">
-        <span class="scroll-text">Scroll untuk jelajahi</span>
-        <div class="scroll-arrow">
-          <span></span>
-        </div>
       </div>
     </section>
 
@@ -165,13 +76,21 @@
       </div>
     </section>
 
-    <!-- Partner & Asosiasi Section -->
-    <section class="partners-section" v-if="agency && agency.partnerLogos && agency.partnerLogos.length > 0">
-      <div class="container text-center">
-        <p class="partners-eyebrow">Partner Resmi &amp; Asosiasi Perjalanan</p>
-        <div class="partners-grid-layout">
-          <div v-for="(logo, idx) in agency.partnerLogos" :key="idx" class="partner-logo-box">
-            <img :src="getAssetUrl(logo)" alt="Partner Logo" class="partner-logo-img" />
+    <!-- Airline Marquee Section -->
+    <section class="airline-marquee-section" v-if="umrahAirlines.length > 0">
+      <p class="airline-marquee-title">Maskapai Pilihan Penerbangan Umroh & Haji</p>
+      <div class="marquee-track-wrap">
+        <div class="marquee-track">
+          <div class="marquee-list" aria-hidden="false">
+            <div class="airline-chip" v-for="a in umrahAirlines" :key="'a-' + a.id">
+              <img :src="a.logo_url" :alt="a.name" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <!-- duplicate for seamless loop -->
+          <div class="marquee-list" aria-hidden="true">
+            <div class="airline-chip" v-for="a in umrahAirlines" :key="'b-' + a.id">
+              <img :src="a.logo_url" :alt="a.name" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
       </div>
@@ -623,6 +542,7 @@ const widgetTheme = WIDGET_THEME;
 const packages = ref([]);
 const reviews = ref([]);
 const loading = ref(true);
+const umrahAirlines = ref([]);
 
 // Swiper Carousel Controllers
 const isMobile = ref(false);
@@ -796,13 +716,11 @@ const trustData = computed(() => {
   };
 });
 
-const heroStyle = computed(() => {
-  // Use uploaded custom banner from agency if available in dashboard, otherwise fallback to premium Medina image
+const heroStyle = computed(() => ({ }));
+
+const heroBannerUrl = computed(() => {
   const rawBanner = props.agency?.heroBanner;
-  const bannerUrl = rawBanner ? getAssetUrl(rawBanner) : 'https://images.unsplash.com/photo-1597935258735-e254c1839512?w=1600&h=600&fit=crop';
-  return {
-    backgroundImage: `url(${bannerUrl})`
-  };
+  return rawBanner ? getAssetUrl(rawBanner) : 'https://images.unsplash.com/photo-1597935258735-e254c1839512?w=1600&h=900&fit=crop';
 });
 
 const safartrustSettings = ref(null);
@@ -844,9 +762,28 @@ watch(() => props.agency, (newAgency) => {
   }
 }, { immediate: true });
 
+const fetchUmrahAirlines = () => {
+  fetch('https://cdn.safartrust.com/api/v1/airlines?umrah=true&per_page=24')
+    .then(r => r.json())
+    .then(res => {
+      const list = (res.data && res.data.data) ? res.data.data : (res.data || []);
+      const seen = new Set();
+      umrahAirlines.value = list.filter(a => {
+        if (!a.logo_url) return false;
+        const key = a.iata_code || a.name?.toLowerCase().replace(/\s+/g,'');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    })
+    .catch(() => {});
+};
+
 onMounted(() => {
   checkMobile();
   window.addEventListener('resize', checkMobile);
+  // Defer airline fetch agar tidak block interaksi awal halaman
+  setTimeout(fetchUmrahAirlines, 1500);
 });
 
 onUnmounted(() => {
@@ -870,584 +807,191 @@ const formatDate = (val) => {
 
 <style scoped>
 /* ============================
-   IMMERSIVE HERO SECTION
+   HERO: CENTERED
    ============================ */
-.hero-banner-section {
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+.hero-section {
   position: relative;
-  min-height: 640px;
-  padding: 140px 0 80px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 160px 0 80px;
+  text-align: center;
 }
 
-/* Primary overlay - dark gradient for text readability */
-.banner-overlay {
+.hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    160deg,
-    rgba(8, 14, 10, 0.82) 0%,
-    rgba(12, 18, 14, 0.6) 40%,
-    rgba(18, 22, 20, 0.45) 70%,
-    rgba(10, 10, 12, 0.75) 100%
+    to bottom,
+    rgba(4, 44, 36, 0.78) 0%,
+    rgba(4, 44, 36, 0.65) 60%,
+    rgba(4, 44, 36, 0.85) 100%
   );
+}
+
+.hero-container {
+  position: relative;
   z-index: 1;
-}
-
-/* Secondary gradient overlay - cinematic color grading */
-.banner-overlay-gradient {
-  position: absolute;
-  inset: 0;
-  background: 
-    radial-gradient(ellipse at 20% 50%, rgba(217, 119, 6, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
-  z-index: 1;
-}
-
-/* Floating particles */
-.hero-particles {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  color: rgba(251, 191, 36, 0.3);
-  font-size: 10px;
-  animation: floatParticle 12s ease-in-out infinite;
-}
-
-.p1 { top: 15%; left: 10%; animation-delay: 0s; font-size: 8px; }
-.p2 { top: 25%; right: 15%; animation-delay: 2s; font-size: 12px; }
-.p3 { bottom: 30%; left: 20%; animation-delay: 4s; font-size: 6px; }
-.p4 { top: 60%; right: 25%; animation-delay: 6s; font-size: 10px; }
-.p5 { bottom: 20%; left: 60%; animation-delay: 8s; font-size: 8px; }
-
-@keyframes floatParticle {
-  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
-  25% { transform: translateY(-20px) rotate(90deg); opacity: 0.5; }
-  50% { transform: translateY(-10px) rotate(180deg); opacity: 0.3; }
-  75% { transform: translateY(-25px) rotate(270deg); opacity: 0.6; }
-}
-
-/* Geometric accent decorations */
-.hero-geo-accent {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border: 1px solid rgba(217, 119, 6, 0.12);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.hero-geo-accent.top-left {
-  top: 60px;
-  left: 40px;
-  border-right: none;
-  border-bottom: none;
-  border-radius: 16px 0 0 0;
-}
-
-.hero-geo-accent.bottom-right {
-  bottom: 60px;
-  right: 40px;
-  border-left: none;
-  border-top: none;
-  border-radius: 0 0 16px 0;
-}
-
-/* Main content container */
-.banner-container {
-  position: relative;
-  z-index: 3;
-  color: #ffffff;
-  padding: 0 24px;
-  width: 100%;
-}
-
-.hero-content-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 60px;
-}
-
-/* Left: Main content area */
-.hero-main-content {
-  flex: 1;
-  max-width: 660px;
-}
-
-.hero-eyebrow {
-  font-size: 0.85rem;
-  color: rgba(251, 191, 36, 0.85);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 32px;
-  height: 2px;
-  background: linear-gradient(to right, #fbbf24, transparent);
-}
-
-.verified-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: rgba(217, 119, 6, 0.1);
-  color: #fbbf24;
-  border: 1px solid rgba(217, 119, 6, 0.25);
-  padding: 6px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 800;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  backdrop-filter: blur(8px);
-}
-
-.banner-title {
-  font-size: 3.2rem;
-  color: #ffffff;
-  margin-bottom: 24px;
-  line-height: 1.2;
-  font-family: var(--font-heading);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.title-highlight {
-  position: relative;
-  display: inline-block;
-}
-
-.title-highlight::after {
-  content: '';
-  position: absolute;
-  bottom: 2px;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: linear-gradient(to right, rgba(251, 191, 36, 0.4), rgba(251, 191, 36, 0.1));
-  border-radius: 3px;
-  z-index: -1;
-}
-
-.gold-text {
-  color: hsl(var(--accent));
-  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.banner-subtitle {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 40px;
-  line-height: 1.8;
-  max-width: 540px;
-}
-
-.banner-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.btn-lg {
-  padding: 16px 32px;
-  font-size: 0.95rem;
-  font-weight: 800;
-  border-radius: var(--radius-full);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.shadow-glow {
-  box-shadow: 0 6px 30px rgba(217, 119, 6, 0.4);
-}
-
-.shadow-glow:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 40px rgba(217, 119, 6, 0.55);
-}
-
-.btn-outline-white {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  backdrop-filter: blur(5px);
-}
-
-.btn-outline-white:hover {
-  background-color: rgba(255, 255, 255, 0.95);
-  color: hsl(var(--primary));
-  border-color: #ffffff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
-}
-
-/* Right: Side Info Panel */
-.hero-side-panel {
-  flex: 0 0 340px;
-}
-
-.side-panel-card {
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  padding: 32px 28px;
-  box-shadow:
-    0 25px 50px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  animation: slideInRight 0.8s ease-out 0.3s both;
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.side-panel-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #ffffff;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.panel-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: rgba(251, 191, 36, 0.15);
-  border: 1px solid rgba(251, 191, 36, 0.25);
-  border-radius: 12px;
-  color: #fbbf24;
-}
-
-.panel-title {
-  display: block;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-.panel-live-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: #34d399;
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.dot-pulse {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: #10b981;
-  border-radius: 50%;
-  position: relative;
-}
-
-.dot-pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-color: #10b981;
-  animation: pulse 1.8s infinite ease-in-out;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-
-.side-panel-items {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.panel-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.panel-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(251, 191, 36, 0.25);
-  transform: translateX(4px);
-}
-
-.panel-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.item-check {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #34d399;
-  flex-shrink: 0;
-}
-
-.item-arrow {
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-}
-
-.panel-item:hover .item-arrow {
-  color: #fbbf24;
-  transform: translateX(2px);
-}
-
-.side-panel-footer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.panel-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-.stat-number {
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: #ffffff;
-  font-family: var(--font-heading);
-  display: flex;
+.hero-verified-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-}
-
-.stat-icon-svg {
-  flex-shrink: 0;
-}
-
-.star-color {
+  gap: 7px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
   color: #fbbf24;
-}
-
-.comment-color {
-  color: #60a5fa;
-}
-
-.package-color {
-  color: #34d399;
-}
-
-.stat-label {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.55);
-  font-weight: 700;
-  margin-top: 4px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
 }
 
-.panel-divider {
-  width: 1px;
-  height: 32px;
-  background: rgba(255, 255, 255, 0.12);
+.hero-agency-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 14px;
 }
 
-.panel-cta-btn {
+.hero-headline {
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+}
+
+.hero-headline-accent {
+  color: hsl(var(--accent));
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 48ch;
+}
+
+.hero-actions {
   display: flex;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 15px;
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: #ffffff;
-  border-radius: 14px;
-  font-weight: 750;
-  font-size: 0.92rem;
+  margin-bottom: 52px;
+}
+
+.hero-btn-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 10px;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.2);
-  margin-top: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.panel-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-  background: linear-gradient(135deg, #2fe674 0%, #149c8c 100%);
+.hero-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  background: #25D366;
   color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
-.panel-cta-btn:active {
-  transform: translateY(0);
+.hero-btn-wa:hover {
+  background: #22c55e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
 }
 
-/* Scroll indicator */
-.scroll-indicator {
-  display: none;
+/* Stats row */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 28px;
 }
 
-.scroll-text {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 600;
+.hero-stat-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  line-height: 1;
+}
+
+.hero-stat-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.4);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
-.scroll-arrow {
-  width: 24px;
+.hero-stat-sep {
+  width: 1px;
   height: 40px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  position: relative;
+  background: rgba(255,255,255,0.1);
+  flex-shrink: 0;
 }
 
-.scroll-arrow span {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 8px;
-  background: rgba(251, 191, 36, 0.7);
-  border-radius: 2px;
-  animation: scrollBounce 1.8s ease-in-out infinite;
-}
-
-@keyframes scrollBounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
-  50% { transform: translateX(-50%) translateY(14px); opacity: 0.3; }
-}
-
-/* Hero responsive */
-@media (max-width: 992px) {
-  .hero-content-wrapper {
-    flex-direction: column;
-    gap: 40px;
-    padding: 140px 0 100px;
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 120px 0 60px;
   }
-
-  .hero-main-content {
-    max-width: 100%;
-    text-align: center;
+  .hero-headline {
+    font-size: 2.2rem;
   }
-
-  .hero-eyebrow {
-    justify-content: center;
-  }
-
-  .banner-title {
-    font-size: 2.4rem;
-  }
-
-  .banner-subtitle {
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .banner-actions {
-    justify-content: center;
-  }
-
-  .hero-side-panel {
-    flex: none;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .hero-geo-accent {
-    display: none;
+  .hero-stat {
+    padding: 14px 18px;
   }
 }
 
 @media (max-width: 480px) {
-  .banner-title {
-    font-size: 1.9rem;
+  .hero-headline {
+    font-size: 1.8rem;
   }
-
-  .banner-subtitle {
-    font-size: 0.95rem;
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
   }
-
-  .btn-lg {
-    padding: 14px 24px;
-    font-size: 0.85rem;
+  .hero-btn-main, .hero-btn-wa {
     width: 100%;
     justify-content: center;
-  }
-
-  .banner-actions {
-    flex-direction: column;
-  }
-
-  .side-panel-card {
-    padding: 24px 20px;
-  }
-
-  .scroll-indicator {
-    display: none;
   }
 }
 
@@ -1995,50 +1539,75 @@ const formatDate = (val) => {
 }
 
 /* Partners & Associations Section */
-.partners-section {
-  padding: 50px 0;
-  background-color: #ffffff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+/* ============================
+   AIRLINE MARQUEE
+   ============================ */
+.airline-marquee-section {
+  padding: 40px 0;
+  background: #ffffff;
+  border-bottom: 1px solid hsl(var(--border));
+  overflow: hidden;
 }
 
-.partners-eyebrow {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.airline-marquee-title {
+  text-align: center;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-bottom: 30px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
 }
 
-.partners-grid-layout {
+.marquee-track-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-track {
   display: flex;
-  flex-wrap: wrap;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 18px;
+}
+
+.airline-chip {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 45px;
+  flex-shrink: 0;
+  height: 44px;
 }
 
-.partner-logo-box {
-  height: 42px;
-  max-width: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.partner-logo-img {
-  max-height: 100%;
-  max-width: 100%;
+.airline-chip img {
+  height: 36px;
+  width: auto;
+  max-width: 120px;
   object-fit: contain;
-  opacity: 0.6;
-  filter: grayscale(100%);
-  transition: all 0.3s ease;
+  opacity: 0.85;
+  transition: opacity 0.2s;
 }
 
-.partner-logo-box:hover .partner-logo-img {
+.airline-chip:hover img {
   opacity: 1;
-  filter: grayscale(0%);
-  transform: scale(1.05);
 }
 
 /* ============================
